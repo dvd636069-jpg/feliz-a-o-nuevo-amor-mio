@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Para mi amoe — 6 Meses & Año Nuevo</title>
+  <!-- Fuentes con estética gótica y romántica -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-dark: #070508;
+      --bg-glow: #1f060d;
+      --crimson: #8b0023;
+      --crimson-light: #d61c4e;
+      --silver: #d4ced4;
+      --gold-muted: #b89b72;
+      --card-bg: rgba(18, 12, 18, 0.85);
+      --border-gothic: rgba(184, 155, 114, 0.35);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      background-image: 
+        radial-gradient(circle at 50% 0%, var(--bg-glow) 0%, transparent 60%),
+        radial-gradient(circle at 50% 100%, #140818 0%, transparent 50%);
+      color: var(--silver);
+      font-family: 'Cormorant Garamond', serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-bottom: 50px;
+    }
+
+    /* Fondo de partículas (cenizas / brillos carmesí) */
+    #particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Encabezado */
+    header {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 45px 20px 25px;
+      max-width: 500px;
+    }
+
+    .subtitle-top {
+      font-size: 0.9rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold-muted);
+      margin-bottom: 10px;
+      opacity: 0.85;
+    }
+
+    h1 {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1.9rem;
+      line-height: 1.3;
+      color: #f5eef2;
+      text-shadow: 0 0 18px rgba(139, 0, 35, 0.8);
+      margin-bottom: 12px;
+    }
+
+    .intro-text {
+      font-size: 1.15rem;
+      font-style: italic;
+      color: #bfb5be;
+      line-height: 1.5;
+    }
+
+    .divider {
+      width: 140px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--crimson-light), transparent);
+      margin: 20px auto 0;
+      position: relative;
+    }
+
+    .divider::after {
+      content: '✦';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: var(--gold-muted);
+      background: var(--bg-dark);
+      padding: 0 8px;
+      font-size: 0.9rem;
+    }
+
+    /* Contenedor de las 7 puertas */
+    .doors-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      width: 100%;
+      max-width: 440px;
+      padding: 15px 20px;
+    }
+
+    /* Diseño de cada puerta gótica (Arco ojival) */
+    .door-card {
+      position: relative;
+      background: linear-gradient(180deg, #160c13 0%, #0b070c 100%);
+      border: 1px solid var(--border-gothic);
+      border-radius: 90px 90px 8px 8px;
+      padding: 36px 14px 26px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 
+        0 8px 25px rgba(0, 0, 0, 0.85),
+        inset 0 0 18px rgba(139, 0, 35, 0.25);
+      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+      overflow: hidden;
+    }
+
+    .door-card::before {
+      content: '';
+      position: absolute;
+      inset: 6px;
+      border: 1px solid rgba(214, 28, 78, 0.18);
+      border-radius: 85px 85px 4px 4px;
+      pointer-events: none;
+    }
+
+    .door-card:active {
+      transform: scale(0.95);
+    }
+
+    .door-card.opened {
+      border-color: var(--crimson-light);
+      box-shadow: 
+        0 0 22px rgba(214, 28, 78, 0.4),
+        inset 0 0 25px rgba(139, 0, 35, 0.45);
+    }
+
+    .door-icon {
+      font-size: 1.4rem;
+      color: var(--gold-muted);
+      margin-bottom: 10px;
+      display: block;
+      text-shadow: 0 0 10px rgba(184, 155, 114, 0.5);
+    }
+
+    .door-title {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1.15rem;
+      color: #f3e8ee;
+      letter-spacing: 1px;
+    }
+
+    .door-hint {
+      font-size: 0.85rem;
+      color: #8e7f8c;
+      margin-top: 6px;
+      font-style: italic;
+    }
+
+    /* Puerta 7 (Especial - ocupa todo el ancho) */
+    .door-final {
+      grid-column: 1 / -1;
+      border-radius: 110px 110px 10px 10px;
+      padding: 42px 20px 32px;
+      background: linear-gradient(180deg, #240711 0%, #0d050a 100%);
+      border: 1px solid rgba(214, 28, 78, 0.65);
+      box-shadow: 
+        0 10px 30px rgba(0, 0, 0, 0.9),
+        0 0 20px rgba(139, 0, 35, 0.35),
+        inset 0 0 25px rgba(214, 28, 78, 0.2);
+    }
+
+    .door-final::before {
+      border-radius: 104px 104px 6px 6px;
+      border-color: rgba(184, 155, 114, 0.4);
+    }
+
+    .door-final .door-title {
+      font-size: 1.4rem;
+      color: #ffeaf0;
+      text-shadow: 0 0 15px rgba(214, 28, 78, 0.9);
+    }
+
+    /* Modal / Carta al abrir la puerta */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 2, 5, 0.9);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 100;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 18px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .modal-content {
+      background: linear-gradient(160deg, #170d16 0%, #0b070c 100%);
+      border: 1px solid var(--gold-muted);
+      border-radius: 16px;
+      padding: 30px 22px 26px;
+      max-width: 410px;
+      width: 100%;
+      max-height: 86vh;
+      overflow-y: auto;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 0 40px rgba(139, 0, 35, 0.45);
+      transform: translateY(25px) scale(0.95);
+      transition: transform 0.4s ease;
+    }
+
+    .modal-overlay.active .modal-content {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-tag {
+      font-size: 0.8rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--crimson-light);
+      margin-bottom: 6px;
+    }
+
+    .modal-title {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1.5rem;
+      color: #fff;
+      margin-bottom: 16px;
+      text-shadow: 0 0 12px rgba(214, 28, 78, 0.6);
+    }
+
+    .modal-text {
+      font-size: 1.12rem;
+      line-height: 1.65;
+      color: #dfd7de;
+      margin-bottom: 20px;
+      text-align: left;
+      white-space: pre-line;
+    }
+
+    .modal-poem {
+      border-top: 1px solid rgba(184, 155, 114, 0.3);
+      border-bottom: 1px solid rgba(184, 155, 114, 0.3);
+      padding: 14px 10px;
+      margin: 18px 0 20px;
+      font-style: italic;
+      font-size: 1.08rem;
+      line-height: 1.6;
+      color: #f0d7df;
+      white-space: pre-line;
+      background: rgba(139, 0, 35, 0.12);
+      border-radius: 6px;
+    }
+
+    .modal-signature {
+      font-style: italic;
+      color: var(--gold-muted);
+      font-size: 1.05rem;
+      margin-bottom: 22px;
+    }
+
+    .close-btn {
+      background: transparent;
+      border: 1px solid var(--crimson-light);
+      color: #f5eef2;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 10px 28px;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: background 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .close-btn:active, .close-btn:hover {
+      background: var(--crimson);
+      box-shadow: 0 0 15px rgba(214, 28, 78, 0.6);
+    }
+
+    footer {
+      position: relative;
+      z-index: 2;
+      margin-top: 25px;
+      font-size: 0.95rem;
+      color: #7c6f7a;
+      font-style: italic;
+      text-align: center;
+      padding: 0 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Canvas para partículas flotantes -->
+  <canvas id="particles"></canvas>
+
+  <header>
+    <p class="subtitle-top">6 Meses · Un Nuevo Año</p>
+    <h1>Para mi amoe</h1>
+    <p class="intro-text">
+      Dicen que lo más hermoso florece en la oscuridad. Cada una de estas 7 puertas guarda un pedacito de nosotros, amor. Ábrelas a tu ritmo.
+    </p>
+    <div class="divider"></div>
+  </header>
+
+  <main class="doors-grid">
+    <!-- Puerta 1 -->
+    <div class="door-card" onclick="openDoor(1)">
+      <span class="door-icon">☾</span>
+      <div class="door-title">Mes 1</div>
+      <div class="door-hint">El inicio</div>
+    </div>
+
+    <!-- Puerta 2 -->
+    <div class="door-card" onclick="openDoor(2)">
+      <span class="door-icon">🥀</span>
+      <div class="door-title">Mes 2</div>
+      <div class="door-hint">Descubrirnos</div>
+    </div>
+
+    <!-- Puerta 3 -->
+    <div class="door-card" onclick="openDoor(3)">
+      <span class="door-icon">✦</span>
+      <div class="door-title">Mes 3</div>
+      <div class="door-hint">La conexión</div>
+    </div>
+
+    <!-- Puerta 4 -->
+    <div class="door-card" onclick="openDoor(4)">
+      <span class="door-icon">†</span>
+      <div class="door-title">Mes 4</div>
+      <div class="door-hint">Refugio</div>
+    </div>
+
+    <!-- Puerta 5 -->
+    <div class="door-card" onclick="openDoor(5)">
+      <span class="door-icon">🖤</span>
+      <div class="door-title">Mes 5</div>
+      <div class="door-hint">Sin dudas</div>
+    </div>
+
+    <!-- Puerta 6 -->
+    <div class="door-card" onclick="openDoor(6)">
+      <span class="door-icon">☽</span>
+      <div class="door-title">Mes 6</div>
+      <div class="door-hint">Hoy</div>
+    </div>
+
+    <!-- Puerta 7 (Especial) -->
+    <div class="door-card door-final" onclick="openDoor(7)">
+      <span class="door-icon">✧ 2027 ✧</span>
+      <div class="door-title">Feliz Año Nuevo</div>
+      <div class="door-hint">Toca para abrir nuestro próximo capítulo</div>
+    </div>
+  </main>
+
+  <footer>
+    Hecho con todo lo que siento por vos, amoe.
+  </footer>
+
+  <!-- Ventana emergente (Modal) -->
+  <div class="modal-overlay" id="modal" onclick="closeModalOnBg(event)">
+    <div class="modal-content">
+      <div class="modal-tag" id="modalTag">Puerta I</div>
+      <h2 class="modal-title" id="modalTitle">Mes 1</h2>
+      <p class="modal-text" id="modalText"></p>
+      <div class="modal-poem" id="modalPoem"></div>
+      <p class="modal-signature" id="modalSignature"></p>
+      <button class="close-btn" onclick="closeModal()">Cerrar puerta</button>
+    </div>
+  </div>
+
+  <script>
+    const messages = {
+      1: {
+        tag: "Puerta I",
+        title: "Mes 1",
+        text: "Todavía me acuerdo de ese primer momento en el que nuestros caminos se cruzaron este año. Entre tanta gente, tanto ruido y días que parecían iguales, apareciste vos para desordenarlo todo de la manera más hermosa. Sin siquiera intentarlo, te convertiste en el pensamiento que me acompañaba antes de dormir y en la primera sonrisa al despertar.\n\nNunca voy a olvidar la primera vez que nos abrazamos, cómo el tiempo se detuvo de golpe y sentí que todo estaba exactamente donde tenía que estar. Y nuestro primer beso... empezó siendo apenas un pico tímido, pero al final terminó en un beso de lengua intenso, como si ninguno de los dos quisiera despegarse nunca más. En ese instante exacto, amoe, sentí algo que no había sentido jamás: sentí cómo nuestras almas se juntaban en una sola.\n\nGracias por cruzar esa primera puerta conmigo y por quedarte en mis brazos.",
+        poem: "Un simple pico rompió el silencio,\ny en ese beso se unió el destino;\nno quise nunca soltar tu boca,\nnuestras dos almas se hicieron una en el camino.",
+        signature: "— El principio de todo."
+      },
+      2: {
+        tag: "Puerta II",
+        title: "Mes 2",
+        text: "En nuestro segundo mes entendí que lo nuestro no era solo la emoción del principio ni una simple casualidad: era esa conexión rara, intensa y real que muy pocas veces se encuentra. Empecé a conocer tus gestos, tu forma de reírte, lo que te gusta y hasta esos silencios que con vos nunca se sienten incómodos.\n\nY cómo olvidar nuestro 'sábado lunes'... no hace falta decir qué es, porque solo vos y yo lo sabemos, pero quiero que sepas cuánto disfruté cada una de esas noches. Cada momento en esas noches fue completamente inolvidable para los dos. Fue ahí, entre risas, miradas y todo lo que vivimos, cuando confirmé en serio y sin ninguna duda que nuestras almas estaban unidas en una sola.\n\nCada charla y cada vez que nos decíamos 'amor' o 'amoe' me hacía dar cuenta de que ya no quería buscar nada más en ningún otro lado.",
+        poem: "Entre las sombras de un 'sábado lunes',\nguardamos noches que nadie más sabrá;\ndos almas fundidas en un mismo latido,\nun pacto eterno que el tiempo no borrará.",
+        signature: "— Tuyo/a siempre, amor."
+      },
+      3: {
+        tag: "Puerta III",
+        title: "Mes 3",
+        text: "Tres meses y ya sentía que te conocía de otra vida. Es increíble cómo el tiempo vuela cuando estás con la persona correcta; parece que fue ayer cuando recién empezábamos a hablar, pero al mismo tiempo ya tenemos un mundo entero de recuerdos, bromas internas y complicidad.\n\nMe fascina nuestra esencia, nuestra estética, nuestras locuras y la forma en la que nos entendemos con solo una mirada. En un mundo lleno de gente fría y pasajera, encontrarte a vos —tan real, tan auténtica y tan mía— es el regalo más grande que me dio este año.",
+        poem: "En tres lunas llenas te aprendí de memoria,\ntu risa es la tinta que escribe mi historia.\nNo quiero promesas de cuento banal,\nte quiero en lo oscuro, te quiero real.",
+        signature: "— Con todo mi amor."
+      },
+      4: {
+        tag: "Puerta IV",
+        title: "Mes 4",
+        text: "A esta altura, vos ya te habías convertido oficialmente en mi lugar seguro. En esos días pesados donde todo cuesta un poco más, en las noches largas donde la cabeza no para de dar vueltas, un simple mensaje tuyo diciéndome 'amoe' o 'amor' tenía el poder de cambiarlo todo y devolverme la calma.\n\nEl cuarto mes me enseñó que amar también es eso: ser refugio, escuchar sin juzgar, acompañar en los días grises y celebrar hasta los logros más chiquitos. Gracias por ser mi paz en medio del caos y por dejarme cuidarte como te merecés.",
+        poem: "Si afuera hay tormenta, si el frío se esconde,\ntu pecho es la casa que siempre responde.\nUn verso sin miedo, un beso en la piel,\nmi refugio oscuro, mi dulce laurel.",
+        signature: "— Mi refugio favorito."
+      },
+      5: {
+        tag: "Puerta V",
+        title: "Mes 5",
+        text: "Cinco meses eligiendo estar el uno para el otro, con nuestras virtudes y también con nuestras manías. No hay nada más lindo que mirar un poquito hacia atrás y ver todo lo que construimos en tan poco tiempo, siempre siendo nosotros mismos, sin máscaras ni filtros.\n\nEn este mes confirmé que no tengo ni una sola duda de lo que siento. Te amo en tus días brillantes y también en tus días nublados; te amo cuando nos reímos hasta llorar y cuando simplemente estamos quietos el uno junto al otro. Cada día encuentro una razón nueva para volver a elegirte.",
+        poem: "No busco la calma de un mar sin vaivén,\nprefiero tu fuego, tu caos también.\nQue pasen los meses, que gire el reloj,\nmi alma en tus manos por siempre quedó.",
+        signature: "— Cada día te elijo más."
+      },
+      6: {
+        tag: "Puerta VI",
+        title: "Mes 6",
+        text: "Medio año ya, amor. Seis meses desde que llegaste a mi vida para cambiarla y hacerla infinitamente mejor. A veces me cuesta creer que apenas hace medio año éramos dos desconocidos, porque hoy ocupás un lugar enorme en mi corazón y en cada uno de mis días.\n\nGracias por tu cariño, por tu paciencia, por tus abrazos y por esa forma única de quererme. Gracias por dejarme llamarte mi amoe y por convertirte en mi compañero/a de aventuras. Si estos primeros seis meses fueron así de increíbles, no me imagino todo lo hermoso que nos espera por delante.",
+        poem: "Seis meses de magia, de sombra y pasión,\nde guardar tu nombre en cada latido del corazón.\nSi esto es el comienzo, qué hermoso el final,\nun pacto eterno, sincero e inmortal.",
+        signature: "— Por muchos meses más."
+      },
+      7: {
+        tag: "Puerta VII · El Final & El Inicio",
+        title: "Feliz Año Nuevo",
+        text: "No pude pedir una mejor forma de despedir este año que teniéndote a mi lado. Nos conocimos hace apenas 6 meses, pero fuiste, sin ninguna duda, lo mejor que me pasó en todo el año. Gracias por hacer que este final de ciclo sea tan especial y por darme tantos motivos para brindar con una sonrisa.\n\nYa estamos por empezar un año nuevo juntos, y no hay nadie más con quien quiera cruzar la medianoche. Que el 2027 nos encuentre más unidos que nunca, llenos de noches largas, música, risas, metas cumplidas y todo este amor que no deja de crecer. Brindemos por nosotros, por lo que fuimos y por todo lo que vamos a ser.",
+        poem: "Que muera este año en un último abrazo,\nque nazca el que viene atado a tu lazo.\nSin miedo a la noche, sin miedo al después,\nque todo lo hermoso florezca otra vez.\n\nBrindemos, mi amoe, por lo que empezó,\npor este destino que al fin nos unió.",
+        signature: "— ¡Feliz Año Nuevo, amoe! Te amo."
+      }
+    };
+
+    const modal = document.getElementById('modal');
+    const modalTag = document.getElementById('modalTag');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalText = document.getElementById('modalText');
+    const modalPoem = document.getElementById('modalPoem');
+    const modalSignature = document.getElementById('modalSignature');
+
+    function openDoor(num) {
+      const data = messages[num];
+      modalTag.textContent = data.tag;
+      modalTitle.textContent = data.title;
+      modalText.textContent = data.text;
+      modalPoem.textContent = data.poem;
+      modalSignature.textContent = data.signature;
+
+      // Marcar visualmente la puerta como abierta
+      const cards = document.querySelectorAll('.door-card');
+      cards[num - 1].classList.add('opened');
+
+      // Volver el scroll de la carta arriba si estaba abajo
+      modal.querySelector('.modal-content').scrollTop = 0;
+
+      modal.classList.add('active');
+    }
+
+    function closeModal() {
+      modal.classList.remove('active');
+    }
+
+    function closeModalOnBg(e) {
+      if (e.target === modal) {
+        closeModal();
+      }
+    }
+
+    // Animación de partículas sutiles en el fondo (ceniza/estrellas carmesí)
+    const canvas = document.getElementById('particles');
+    const ctx = canvas.getContext('2d');
+    let width, height, particles = [];
+
+    function resize() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    }
+
+    window.addEventListener('resize', resize);
+    resize();
+
+    for (let i = 0; i < 38; i++) {
+      particles.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 2.2 + 0.6,
+        vx: (Math.random() - 0.5) * 0.3,
+        vy: Math.random() * 0.4 + 0.2,
+        alpha: Math.random() * 0.6 + 0.2,
+        color: Math.random() > 0.4 ? '214, 28, 78' : '184, 155, 114'
+      });
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, width, height);
+      particles.forEach(p => {
+        p.x += p.vx;
+        p.y -= p.vy;
+
+        if (p.y < -10) {
+          p.y = height + 10;
+          p.x = Math.random() * width;
+        }
+        if (p.x < -10) p.x = width + 10;
+        if (p.x > width + 10) p.x = -10;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${p.color}, ${p.alpha})`;
+        ctx.fill();
+      });
+      requestAnimationFrame(animateParticles);
+    }
+
+    animateParticles();
+  </script>
+</body>
+</html>
